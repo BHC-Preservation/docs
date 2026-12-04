@@ -281,6 +281,31 @@ This needs checking on a device.
 
 Byte 0 is the number of synergies, then 2 B pairs: type (`1` minor, `2` major, `3` epic) and synergy ID.
 
+A synergy is a bonus (or penalty) for a set of modules built together. The ARC decides which synergies are
+active. The app only fetches this list after each round and shows new ones in the round summary. Each type and
+ID maps to a definition in the app (module 3300): a core module plus the other modules it needs, a positive or
+negative flag, and a title and description in the language files.
+
+| type | count | modules |
+|---|---|---|
+| minor | 170 | core + 1 |
+| major | 26 | core + 2 |
+| epic | 11 | core + 3 |
+
+The same module can appear more than once in a set (for example a Residential Dome core with two more
+Residential Domes). Effects change module output by a percentage, add STOCK, or shift migration, Happiness,
+Security or Technical status. A few major synergies affect managers (for example free completion of an ongoing
+expedition or research).
+
+Only minor synergies have the positive/negative flag: 115 positive, 55 negative. Most negative pairs put an
+industrial or hazardous module next to a living or public one: Nuclear Power Plant (16 pairs), Industrial Dome (12),
+Test Chamber (10), Prison Dome (6) against Residential Dome, Community Dome and the like. Example: Solar Power Plant +
+Nuclear Power Plant lowers solar output by 25%. Major and epic synergies have no flag; their texts are mostly
+bonuses, some with a side penalty (for example less Happiness).
+
+**Not known yet:** whether the other modules must be plugged directly into the core module, or only somewhere
+in the same colony. The app only shows the core module linked to the others. The firmware side is not analysed.
+
 ### Fleets
 
 Request `01 01 04 01` (frame `55 05 08 01 01 04 01 86`). Response: one byte per fleet slot.
