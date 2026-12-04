@@ -137,7 +137,7 @@ is a save and the game has not ended, the menu shows "continue". The app then se
 
 1. game mode `04 01 03`,
 2. module list `02 03`, and asks the players to plug in missing buildings (compared against the save),
-3. **load save** `01 01 01 02 00` + the current timestamp (4 B, LE),
+3. **load save** `01 01 01 02 00` + the current timestamp (4 B, LE; the ARC sets its clock from it; `00` is the save slot, the only one accepted),
 4. synergies and the three states, same as for a new game.
 
 ### Round

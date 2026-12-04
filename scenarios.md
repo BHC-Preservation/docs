@@ -115,8 +115,10 @@ From a static analysis of firmware 1.0.23. Not tested on a device.
   difference: the coop/solo "not enough points" loss is skipped.
 - **Configuration.** The records are parsed in **every** new game, not only in scenarios. Each category is a group
   of settings with default values that give the standard game; a record overrides one of them. When a saved game is
-  loaded, the records are not parsed again, so a loaded scenario game probably runs with the default rules
-  (to be checked on a device).
+  loaded, the records are not parsed again, even though the save contains them, and the load command has no room
+  for them. **A loaded scenario game runs with the default rules:** no tracker, standard end conditions. Seen on a
+  device (December 2026): after loading a Colonial Olympics save the tracker bar was empty. This can only be fixed in
+  the firmware, so play a scenario in one session, without closing the app or disconnecting the ARC.
 - **Scenario ID.** The ARC uses the ID for two things only: the scenario planet (built in for IDs 0–20; any other ID
   makes the ARC refuse the game) and the scenario events 1001–1084 (four built-in events for each scenario 0–20).
   Everything else (tracker, win, loss) comes from the configuration.
