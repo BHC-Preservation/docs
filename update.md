@@ -11,6 +11,8 @@ title: Firmware update
 - The ARC is a Nordic nRF52 chip with the **Nordic Secure DFU** bootloader. An update is a standard DFU package
   (a `.zip` with `manifest.json`, a `.bin` image and a signed `.dat` init packet).
 - Packages are **signed with the publisher's key**. The bootloader rejects any image without a valid signature.
+  Confirmed on a device (December 2026): a package with a single flipped byte in the signature was rejected by
+  the bootloader before any image was written, and the ARC returned to its existing firmware unharmed.
   You can only flash original firmware, not your own.
 - The newest known firmware is **1.0.23**. It is bundled with app 1.3.13 as `www/bhcapp-1.0.23.zip`.
 - The publisher's update server is down (as of November 2026), so 1.0.23 is most likely the last version.
